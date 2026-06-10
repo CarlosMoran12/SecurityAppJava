@@ -4,22 +4,46 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>esfe</groupId>
-    <artifactId>SecurityApp</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>esfe</groupId> <!-- Identifica el grupo o institución del proyecto -->
+    <artifactId>SecurityApp</artifactId> <!-- Nombre del proyecto Maven -->
+    <version>1.0-SNAPSHOT</version> <!-- Versión actual del proyecto -->
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>21</maven.compiler.source> <!-- Versión de Java usada para compilar -->
+        <maven.compiler.target>21</maven.compiler.target> <!-- Versión destino de Java -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- Codificación del proyecto -->
     </properties>
 
     <dependencies>
+
+        <!-- Driver para conectar Java con SQL Server -->
         <dependency>
             <groupId>com.microsoft.sqlserver</groupId>
             <artifactId>mssql-jdbc</artifactId>
             <version>12.8.1.jre11</version>
         </dependency>
+
+        <!-- Librería JUnit 5 para hacer pruebas unitarias -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Plugin que permite ejecutar pruebas con JUnit 5 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+        </plugins>
+    </build>
 
 </project>
